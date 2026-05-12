@@ -52,7 +52,7 @@ async function fetchTrending() {
         if(!movie.poster_path) return;
         // Build the card HTML using real movie data and inject it into the grid
         movieGrid.innerHTML += `
-            <div class="movie-card">
+            <div class="movie-card" onclick="openModal(${movie.id})">
                 <div class="card-poster">
                     <img src="https://image.tmdb.org/t/p/w500${movie.poster_path}" alt="${movie.title}"/>
                     <div class="card-overlay">
@@ -106,7 +106,7 @@ async function searchMovies(query) {
     data.results.forEach(movie => {
         if(!movie.poster_path) return;
         movieGrid.innerHTML += `
-            <div class="movie-card">
+            <div class="movie-card" onclick="openModal(${movie.id})">
                 <div class="card-poster">
                     <img src="https://image.tmdb.org/t/p/w500${movie.poster_path}" alt="${movie.title || movie.name}"/>
                     <div class="card-overlay">
@@ -122,4 +122,124 @@ async function searchMovies(query) {
                 </div>
             </div>`
     });
+}
+
+// Grab all genre pills from the page
+const pills = document.querySelectorAll(".genre-pill");
+
+// Loop through every pill and add a click listener to each one
+pills.forEach(pill => {
+    pill.addEventListener("click", () => {
+        // Remove active class from all pills first
+        pills.forEach(p => p.classList.remove("active"));
+        // Add active class to the pill that was clicked
+        pill.classList.add("active");
+        // Fetch movies for that genre using the data-id attribute
+        fetchByGenre(pill.dataset.id);
+    });
+});
+
+// This function fetches movies by genre ID
+// If no genre ID (All pill), it fetches trending instead
+async function fetchByGenre(genreId) {
+    // If genreId exists use discover endpoint, otherwise use trending
+    const url = genreId 
+        ? `${BASE_URL}/discover/movie?with_genres=${genreId}`
+        : `${BASE_URL}/trending/movie/week`;
+    
+    // Fetch from whichever URL was chosen above
+    const response = await fetch(url, {
+        headers: { Authorization: `Bearer ${API_TOKEN}` }
+    });
+    // Convert response to usable JSON
+    const data = await response.json();
+    // Clear the grid before rendering new results
+    movieGrid.innerHTML = "";
+    // Loop through results and build cards
+    data.results.forEach(movie => {
+        // Skip movies with no poster
+        if(!movie.poster_path) return;
+        // Build and inject the card
+        movieGrid.innerHTML += `
+            <div class="movie-card" onclick="openModal(${movie.id})">
+                <div class="card-poster">
+                    <img src="https://image.tmdb.org/t/p/w500${movie.poster_path}" alt="${movie.title || movie.name}"/>
+                    <div class="card-overlay">
+                        <div class="overlay-rating">⭐ ${movie.vote_average.toFixed(1)}</div>
+                        <button class="overlay-btn">▶ Play</button>
+                    </div>
+                </div>
+                <div class="card-info">
+                    <div class="card-title">${movie.title || movie.name}</div>
+                    <div class="card-sub">
+                        <span>${(movie.release_date || "").slice(0, 4)}</span>
+                    </div>
+                </div>
+            </div>`
+    });
+}
+
+// Grab the modal elements
+const modal = document.getElementById("modal");
+const modalClose = document.getElementById("modal-close");
+const modalBackdrop = document.getElementById("modal-backdrop");
+const modalTitle = document.getElementById("modal-title");
+const modalMeta = document.getElementById("modal-meta");
+const modalDesc = document.getElementById("modal-desc");
+const modalTrailer = document.getElementById("modal-trailer");
+
+// Close modal when X is clicked
+modalClose.addEventListener("click", () => {
+    modal.classList.remove("active");
+    modalTrailer.innerHTML = "";
+});
+
+// Close modal when clicking outside the content
+modal.addEventListener("click", (e) => {
+    if(e.target === modal) {
+        modal.classList.remove("active");
+        modalTrailer.innerHTML = "";
+    }
+});
+
+// Fetch full movie details and open modal
+async function openModal(movieId) {
+    // Fetch movie details and videos at the same time
+    const [detailsRes, videosRes] = await Promise.all([
+        fetch(`${BASE_URL}/movie/${movieId}`, {
+            headers: { Authorization: `Bearer ${API_TOKEN}` }
+        }),
+        fetch(`${BASE_URL}/movie/${movieId}/videos`, {
+            headers: { Authorization: `Bearer ${API_TOKEN}` }
+        })
+    ]);
+
+    const details = await detailsRes.json();
+    const videos = await videosRes.json();
+
+    // Find the YouTube trailer
+    const trailer = videos.results.find(v => v.type === "Trailer" && v.site === "YouTube");
+
+    // Populate the modal with real data
+    modalBackdrop.style.backgroundImage = `url('https://image.tmdb.org/t/p/original${details.backdrop_path}')`;
+    modalTitle.textContent = details.title;
+    modalDesc.textContent = details.overview;
+    modalMeta.innerHTML = `
+        <span class="rating">⭐ ${details.vote_average.toFixed(1)}</span>
+        <span>${details.release_date?.slice(0,4)}</span>
+        <span>${details.runtime} min</span>
+        <span>${details.genres?.map(g => g.name).join(", ")}</span>
+    `;
+
+    // Embed trailer if found
+    if(trailer) {
+        modalTrailer.innerHTML = `
+            <iframe src="https://www.youtube.com/embed/${trailer.key}" allowfullscreen></iframe>
+        `;
+    } else {
+        modalTrailer.innerHTML = `<p style="color:var(--muted)">No trailer available.</p>`;
+    }
+
+    // Show the modal
+    modal.classList.add("active");
 }

@@ -496,3 +496,86 @@ footer {
   .movie-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 16px; }
   footer { flex-direction: column; gap: 12px; text-align: center; }
 }
+
+/* ── MODAL ───────────────────────────────────────── */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.85);
+  z-index: 200;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.modal-overlay.active {
+  display: flex;
+}
+
+.modal-content {
+  position: relative;
+  background: var(--surface);
+  width: 100%;
+  max-width: 860px;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.modal-close {
+  position: absolute;
+  top: 16px; right: 16px;
+  background: rgba(0,0,0,.6);
+  border: none;
+  color: var(--cream);
+  font-size: 1.1rem;
+  width: 36px; height: 36px;
+  cursor: pointer;
+  z-index: 10;
+  transition: background .2s;
+}
+.modal-close:hover { background: var(--gold); color: var(--black); }
+
+.modal-backdrop {
+  width: 100%;
+  height: 320px;
+  background-size: cover;
+  background-position: center;
+}
+
+.modal-body {
+  padding: 28px;
+}
+
+.modal-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.8rem;
+  font-weight: 900;
+  margin-bottom: 12px;
+}
+
+.modal-meta {
+  display: flex;
+  gap: 16px;
+  font-size: .8rem;
+  color: var(--muted);
+  margin-bottom: 16px;
+}
+
+.modal-meta .rating {
+  color: var(--gold);
+  font-weight: 600;
+}
+
+.modal-desc {
+  font-size: .9rem;
+  line-height: 1.75;
+  color: #b0a890;
+  margin-bottom: 24px;
+}
+
+.modal-trailer iframe {
+  width: 100%;
+  height: 320px;
+  border: none;
+}

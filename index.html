@@ -63,13 +63,13 @@
   <!-- GENRE PILLS -->
   <div class="genre-row">
     <button class="genre-pill active" onclick="setGenre(this)">All</button>
-    <button class="genre-pill" onclick="setGenre(this)">Action</button>
-    <button class="genre-pill" onclick="setGenre(this)">Thriller</button>
-    <button class="genre-pill" onclick="setGenre(this)">Sci-Fi</button>
-    <button class="genre-pill" onclick="setGenre(this)">Drama</button>
-    <button class="genre-pill" onclick="setGenre(this)">Horror</button>
-    <button class="genre-pill" onclick="setGenre(this)">Animation</button>
-    <button class="genre-pill" onclick="setGenre(this)">Romance</button>
+    <button class="genre-pill" data-id="28">Action</button>
+    <button class="genre-pill" data-id="53">Thriller</button>
+    <button class="genre-pill" data-id="878">Sci-Fi</button>
+    <button class="genre-pill" data-id="18">Drama</button>
+    <button class="genre-pill" data-id="27">Horror</button>
+    <button class="genre-pill" data-id="16">Animation</button>
+    <button class="genre-pill" data-id="10749">Romance</button>
   </div>
 
   <!-- TRENDING -->
@@ -176,6 +176,22 @@
       el.classList.add('active');
     }
   </script>
+
+
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal">
+    <div class="modal-content">
+        <button class="modal-close" id="modal-close">✕</button>
+        <div class="modal-backdrop" id="modal-backdrop"></div>
+        <div class="modal-body">
+            <h2 class="modal-title" id="modal-title"></h2>
+            <div class="modal-meta" id="modal-meta"></div>
+            <p class="modal-desc" id="modal-desc"></p>
+            <div class="modal-trailer" id="modal-trailer"></div>
+        </div>
+    </div>
+</div>
 
 <script src="script.js"></script>
 
