@@ -243,3 +243,80 @@ async function openModal(movieId) {
     // Show the modal
     modal.classList.add("active");
 }
+
+// Grab the AI input and button
+const aiInput = document.querySelector(".ai-input");
+const aiBtn = document.querySelector(".ai-btn");
+
+// When the button is clicked, send the user's preference to Gemini
+aiBtn.addEventListener("click", async () => {
+    const preference = aiInput.value.trim();
+    if (!preference) return;
+
+    // Change button text to show loading
+    aiBtn.textContent = "Finding...";
+
+    // Send the preference to Gemini
+    const geminiResponse = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=AIzaSyCeiF6DhWR2eomBdX7cLX1qWaw3EZRH2Sw", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+            contents: [{
+                parts: [{
+                    text: `You are a movie recommendation assistant. The user wants: "${preference}". 
+                    Return ONLY a valid JSON object with these TMDB discover API parameters, nothing else, no markdown:
+                    {
+                        "with_genres": "genre_id or empty string",
+                        "sort_by": "popularity.desc or vote_average.desc",
+                        "vote_average.gte": number between 0-10 or 0,
+                        "with_keywords": "keyword or empty string"
+                    }`
+                }]
+            }]
+        })
+    });
+
+    const geminiData = await geminiResponse.json();
+    
+    // Extract the text response from Gemini
+    const text = geminiData.candidates[0].content.parts[0].text;
+    
+    // Parse the JSON Gemini returned
+    try {
+    const params = JSON.parse(text.replace(/```json|```/g, "").trim());
+    
+    let url = `${BASE_URL}/discover/movie?sort_by=${params.sort_by}`;
+    if (params["with_genres"]) url += `&with_genres=${params["with_genres"]}`;
+    if (params["vote_average.gte"]) url += `&vote_average.gte=${params["vote_average.gte"]}`;
+
+    const tmdbResponse = await fetch(url, {
+        headers: { Authorization: `Bearer ${API_TOKEN}` }
+    });
+    const tmdbData = await tmdbResponse.json();
+
+    movieGrid.innerHTML = "";
+    tmdbData.results.forEach(movie => {
+        if (!movie.poster_path) return;
+        movieGrid.innerHTML += `
+            <div class="movie-card" onclick="openModal(${movie.id})">
+                <div class="card-poster">
+                    <img src="https://image.tmdb.org/t/p/w500${movie.poster_path}" alt="${movie.title}"/>
+                    <div class="card-overlay">
+                        <div class="overlay-rating">⭐ ${movie.vote_average.toFixed(1)}</div>
+                        <button class="overlay-btn">▶ Play</button>
+                    </div>
+                </div>
+                <div class="card-info">
+                    <div class="card-title">${movie.title}</div>
+                    <div class="card-sub">
+                        <span>${(movie.release_date || "").slice(0, 4)}</span>
+                    </div>
+                </div>
+            </div>`;
+    });
+} catch(err) {
+    alert("AI is busy right now, try again in a moment.");
+}
+
+aiBtn.textContent = "Find Films";
+});

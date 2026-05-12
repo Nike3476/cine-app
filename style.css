@@ -579,3 +579,60 @@ footer {
   height: 320px;
   border: none;
 }
+
+/* ── AI SECTION ──────────────────────────────────── */
+.ai-section {
+  padding: 48px;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.ai-label {
+  font-size: .72rem;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 10px;
+}
+
+.ai-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.ai-input-row {
+  display: flex;
+  gap: 12px;
+  max-width: 640px;
+}
+
+.ai-input {
+  flex: 1;
+  background: var(--deep);
+  border: 1px solid var(--border);
+  color: var(--cream);
+  font-family: 'DM Sans', sans-serif;
+  font-size: .9rem;
+  padding: 12px 16px;
+  outline: none;
+  transition: border-color .2s;
+}
+.ai-input:focus { border-color: var(--gold); }
+
+.ai-btn {
+  background: var(--gold);
+  color: var(--black);
+  border: none;
+  padding: 12px 24px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: .82rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background .2s;
+}
+.ai-btn:hover { background: var(--cream); }
