@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CINÉ — Movies</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="pages.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">Cin<span>é</span></div>
+    <ul class="nav-links">
+      <li><a href="index.html">Discover</a></li>
+      <li><a href="movies.html" class="active">Movies</a></li>
+      <li><a href="series.html">Series</a></li>
+      <li><a href="mylist.html">My List</a></li>
+    </ul>
+    <div class="nav-actions">
+      <input class="search-input" type="text" placeholder="Search movies..."/>
+      <button class="btn-search" aria-label="Search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+      </button>
+      <button class="btn-sign">Sign In</button>
+    </div>
+  </nav>
+
+  <!-- PAGE HEADER -->
+  <div class="page-header">
+    <h1 class="page-title">Movies</h1>
+    <p class="page-sub">Explore the latest and most popular films</p>
+  </div>
+
+  <!-- GENRE PILLS -->
+  <div class="genre-row">
+    <button class="genre-pill active" data-id="">All</button>
+    <button class="genre-pill" data-id="28">Action</button>
+    <button class="genre-pill" data-id="53">Thriller</button>
+    <button class="genre-pill" data-id="878">Sci-Fi</button>
+    <button class="genre-pill" data-id="18">Drama</button>
+    <button class="genre-pill" data-id="27">Horror</button>
+    <button class="genre-pill" data-id="16">Animation</button>
+    <button class="genre-pill" data-id="10749">Romance</button>
+  </div>
+
+  <!-- MOVIES GRID -->
+  <section class="section">
+    <div class="section-header">
+      <h2 class="section-title">Popular <span>Movies</span></h2>
+    </div>
+    <div class="movie-grid" id="movies-grid"></div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">CINÉ</div>
+    <div class="footer-copy">© 2025 Ciné. All rights reserved.</div>
+  </footer>
+
+  <script src="movies.js"></script>
+</body>
+</html>

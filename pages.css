@@ -1,0 +1,59 @@
+/* ── PAGE HEADER (movies, series, mylist pages) ── */
+.page-header {
+  padding: 140px 48px 40px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 0;
+}
+
+.page-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 900;
+  margin-bottom: 8px;
+}
+
+.page-title em {
+  font-style: italic;
+  color: var(--gold);
+}
+
+.page-sub {
+  font-size: .88rem;
+  color: var(--muted);
+}
+
+/* ── EMPTY STATE (my list) ── */
+.empty-state {
+  display: none;
+  text-align: center;
+  padding: 80px 48px;
+  color: var(--muted);
+}
+
+.empty-state p {
+  font-size: 1.1rem;
+  margin-bottom: 16px;
+}
+
+.empty-state a {
+  color: var(--gold);
+  text-decoration: none;
+  font-size: .85rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--gold-dim);
+}
+
+.empty-state a:hover {
+  border-color: var(--gold);
+}
+
+/* ── REMOVE BUTTON (my list cards) ── */
+.remove-btn {
+  background: var(--red) !important;
+  color: #fff !important;
+}
+
+.remove-btn:hover {
+  background: #c0392b !important;
+}

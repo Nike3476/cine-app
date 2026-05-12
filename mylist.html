@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CINÉ — My List</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="pages.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">Cin<span>é</span></div>
+    <ul class="nav-links">
+      <li><a href="index.html">Discover</a></li>
+      <li><a href="movies.html">Movies</a></li>
+      <li><a href="series.html">Series</a></li>
+      <li><a href="mylist.html" class="active">My List</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="btn-sign">Sign In</button>
+    </div>
+  </nav>
+
+  <!-- PAGE HEADER -->
+  <div class="page-header">
+    <h1 class="page-title">My <em>List</em></h1>
+    <p class="page-sub">Everything you've saved to watch</p>
+  </div>
+
+  <!-- MY LIST GRID -->
+  <section class="section">
+    <div class="movie-grid" id="mylist-grid"></div>
+    <!-- shown when list is empty -->
+    <div class="empty-state" id="empty-state">
+      <p>Your list is empty.</p>
+      <a href="index.html">Browse movies →</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">CINÉ</div>
+    <div class="footer-copy">© 2025 Ciné. All rights reserved.</div>
+  </footer>
+
+  <script src="mylist.js"></script>
+</body>
+</html>
